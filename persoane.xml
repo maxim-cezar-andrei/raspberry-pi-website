@@ -12,4 +12,30 @@
             <tara>Romania</tara>
         </adresa>
     </persoana>
+
+    <persoana id="2">
+        <nume>Maxim</nume>
+        <prenume>Andrei</prenume>
+        <varsta>21</varsta>
+        <adresa>
+            <strada>Vasile Lupu</strada>
+            <numar>101</numar>
+            <localitate>Iasi</localitate>
+            <judet>Iasi</judet>
+            <tara>Romania</tara>
+        </adresa>
+    </persoana>
+
+    <persoana id="3">
+        <nume>Parpauta</nume>
+        <prenume>Teona</prenume>
+        <varsta>20</varsta>
+        <adresa>
+            <strada>Bulevardul Socola</strada>
+            <numar>2</numar>
+            <localitate>Iasi</localitate>
+            <judet>Iasi</judet>
+            <tara>Romania</tara>
+        </adresa>
+    </persoana>
 </persoane>
