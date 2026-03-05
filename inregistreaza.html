@@ -24,15 +24,71 @@
             
             <form action="#">
                 <fieldset>
-                    <legend>Informații de bază</legend>
+                    <legend>Informații generale</legend>
+                    
                     <label for="nume_utilizator">Nume utilizator:</label>
                     <input type="text" id="nume_utilizator" name="nume_utilizator"><br><br>
                     
+                    <label for="parola">Parola:</label>
+                    <input type="password" id="parola" name="parola"><br><br>
+                    
+                    <label for="nume">Nume:</label>
+                    <input type="text" id="nume" name="nume"><br><br>
+                    
+                    <label for="prenume">Prenume:</label>
+                    <input type="text" id="prenume" name="prenume"><br><br>
+                    
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email"><br><br>
-
-                    <button type="submit">Trimite</button>
+                    
+                    <label for="telefon">Telefon:</label>
+                    <input type="tel" id="telefon" name="telefon"><br><br>
                 </fieldset>
+
+                <br>
+
+                <fieldset>
+                    <legend>Informații personale</legend>
+                    
+                    <label for="sex">Sexul:</label>
+                    <select id="sex" name="sex">
+                        <option value="masculin">Masculin</option>
+                        <option value="feminin">Feminin</option>
+                        <option value="nespecificat">Nu doresc să specific</option>
+                    </select><br><br>
+                    
+                    <label for="mancare">Mâncarea preferată:</label>
+                    <input list="lista_mancare" id="mancare" name="mancare">
+                    <datalist id="lista_mancare">
+                        <option value="Pizza"></option>
+                        <option value="Paste"></option>
+                        <option value="Salată"></option>
+                        <option value="Burger"></option>
+                        <option value="Sushi"></option>
+                    </datalist><br><br>
+                    
+                    <label for="culoare">Culoarea preferată:</label>
+                    <input type="color" id="culoare" name="culoare"><br><br>
+                    
+                    <label for="data_nasterii">Data nașterii:</label>
+                    <input type="date" id="data_nasterii" name="data_nasterii"><br><br>
+                    
+                    <label for="ora_nasterii">Ora nașterii:</label>
+                    <input type="time" id="ora_nasterii" name="ora_nasterii"><br><br>
+                    
+                    <label for="varsta">Vârsta:</label>
+                    <input type="range" id="varsta" name="varsta" min="10" max="100" value="20"><br><br>
+                    
+                    <label for="pagina_personala">Adresa paginii personale:</label>
+                    <input type="url" id="pagina_personala" name="pagina_personala"><br><br>
+                    
+                    <label for="descriere">Descriere:</label><br>
+                    <textarea id="descriere" name="descriere" rows="5" cols="40"></textarea><br><br>
+                </fieldset>
+                
+                <br>
+                
+                <button type="submit" disabled>Înregistrează</button>
             </form>
         </section>
     </main>
