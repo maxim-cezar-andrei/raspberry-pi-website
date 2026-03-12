@@ -209,3 +209,84 @@ button:disabled {
     transform: none;
     box-shadow: none;
 }
+
+.galerie-video {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.video-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.video-container h3 {
+    text-align: center;
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.video-principal {
+    flex: 1 1 60%;
+    min-width: 300px;
+    height: 350px;
+}
+
+.video-secundar {
+    flex: 1 1 35%;
+    min-width: 250px;
+    height: 250px;
+}
+
+@media screen and (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    nav a {
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .video-principal, .video-secundar {
+        flex: 1 1 100%;
+        height: 250px;
+    }
+}
+
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    header, nav, footer, button, iframe, .galerie-video {
+        display: none !important; 
+    }
+
+    section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+
+    section::after {
+        content: "Notă: Conținutul video a fost ascuns pentru printare.";
+        font-style: italic;
+        color: gray;
+        display: block;
+        margin-top: 20px;
+    }
+}
