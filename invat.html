@@ -43,8 +43,18 @@
             </section>
 
             <section id="sectiunea2">
-                <h2>Secțiunea 2 - Canvas (În curând)</h2>
-                <p>Aici vom implementa desenarea figurilor geometrice.</p>
+                <h2>Secțiunea 2 - Desen Canvas</h2>
+                <p>Selectează culorile de mai jos. Pentru a desena un dreptunghi, dă <strong>click o dată</strong> pentru a stabili primul colț, apoi mai dă <strong>click a doua oară</strong> în altă parte pentru a stabili colțul opus.</p>
+    
+                <div class="controale-desen">
+                    <label for="culoare-contur"><strong>Culoare contur:</strong></label>
+                    <input type="color" id="culoare-contur" value="#000000">
+        
+                    <label for="culoare-umplere" class="spatiu-stanga"><strong>Culoare umplere:</strong></label>
+                    <input type="color" id="culoare-umplere" value="#c51a4a">
+                </div>
+
+                <canvas id="zona-desen" class="canvas-grafic" width="600" height="400"></canvas>
             </section>
 
             <section id="sectiunea3">

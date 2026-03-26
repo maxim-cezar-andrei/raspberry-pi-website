@@ -1,4 +1,5 @@
-window.onload = function() {
+window.onload = function() 
+{
     document.getElementById("adresa-url").innerHTML = window.location.href;
     
     document.getElementById("browser-info").innerHTML = navigator.appName + " (" + navigator.appVersion + ")";
@@ -11,7 +12,8 @@ window.onload = function() {
     
     document.getElementById("os-info").innerHTML = osInfo;
 
-    function actualizeazaTimpul() {
+    function actualizeazaTimpul() 
+    {
         const dataCurenta = new Date();
         document.getElementById("data-ora").innerHTML = dataCurenta.toLocaleString('ro-RO');
     }
@@ -19,18 +21,70 @@ window.onload = function() {
     actualizeazaTimpul();
     setInterval(actualizeazaTimpul, 1000);
 
-    if (navigator.geolocation) {
+    if (navigator.geolocation) 
+    {
         navigator.geolocation.getCurrentPosition(
-            function(position) {
+            function(position) 
+            {
                 let lat = position.coords.latitude;
                 let lon = position.coords.longitude;
                 document.getElementById("locatia").innerHTML = "Latitudine: " + lat.toFixed(4) + ", Longitudine: " + lon.toFixed(4);
             },
-            function(error) {
+            function(error) 
+            {
                 document.getElementById("locatia").innerHTML = "Accesul la locație a fost refuzat sau indisponibil.";
             }
         );
-    } else {
+    } 
+    
+    else 
+    {
         document.getElementById("locatia").innerHTML = "Geolocația nu este suportată de acest browser.";
     }
+
+    const canvas = document.getElementById("zona-desen");
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#e0e0e0";
+    ctx.fillRect(50, 50, 500, 300);
+    
+    ctx.font = "24px Arial";
+    ctx.fillStyle = "#333333";
+    ctx.fillText("Desenează componente Raspberry Pi aici!", 70, 200);
+
+    let primClick = true;
+    let startX = 0;
+    let startY = 0;
+
+    canvas.addEventListener("click", function(event) 
+    {
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        if (primClick) 
+        {
+            startX = x;
+            startY = y;
+            primClick = false;
+        } 
+
+        else 
+        {
+            const latime = x - startX;
+            const inaltime = y - startY;
+
+            const culoareContur = document.getElementById("culoare-contur").value;
+            const culoareUmplere = document.getElementById("culoare-umplere").value;
+
+            ctx.strokeStyle = culoareContur;
+            ctx.fillStyle = culoareUmplere;
+            ctx.lineWidth = 3;
+
+            ctx.fillRect(startX, startY, latime, inaltime);
+            ctx.strokeRect(startX, startY, latime, inaltime);
+
+            primClick = true;
+        }
+    });
 };

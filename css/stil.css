@@ -338,3 +338,18 @@ button:disabled {
     color: #c51a4a;
     font-weight: bold;
 }
+
+.controale-desen {
+    margin-bottom: 15px;
+}
+
+.spatiu-stanga {
+    margin-left: 20px;
+}
+
+.canvas-grafic {
+    border: 2px solid #ccc;
+    background-color: #f9f9f9;
+    cursor: crosshair;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
