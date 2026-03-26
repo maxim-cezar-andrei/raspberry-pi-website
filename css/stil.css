@@ -290,3 +290,8 @@ button:disabled {
         margin-top: 20px;
     }
 }
+
+#data-ora {
+    color: #c51a4a;
+    font-weight: bold;
+}
