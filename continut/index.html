@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <title>Proiect Raspberry Pi - SPA</title>
+    <title>Proiect Raspberry Pi</title>
     <link rel="stylesheet" href="css/stil.css">
     
     <script>
@@ -10,10 +10,7 @@
             var xhttp = new XMLHttpRequest();
             xhttp.onreadystatechange = function() {
                 if (this.readyState == 4 && this.status == 200) {
-                    // Injectăm conținutul HTML primit de la server
                     document.getElementById("continut").innerHTML = this.responseText;
-                    
-                    // Logica pentru încărcarea dinamică a scripturilor JS (necesară pentru Tema 2)
                     if (jsFisier) {
                         var elementScript = document.createElement('script');
                         elementScript.onload = function () {
@@ -31,7 +28,6 @@
                     }
                 }
             };
-            // Cerem de la server fișierul corespunzător (.html)
             xhttp.open("GET", resursa + ".html", true);
             xhttp.send();
         }
