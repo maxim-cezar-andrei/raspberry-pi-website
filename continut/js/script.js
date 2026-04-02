@@ -88,3 +88,61 @@ window.onload = function()
         }
     });
 };
+
+// Funcție pentru inserarea unei linii în tabel
+function insereazaLinie() {
+    const tabel = document.getElementById("tabel-pi");
+    // Preluăm valorile din input-uri
+    const pozitie = parseInt(document.getElementById("pozitie").value);
+    const culoare = document.getElementById("culoare-tabel").value;
+
+    // Validăm poziția introdusă
+    if (isNaN(pozitie) || pozitie < 0 || pozitie > tabel.rows.length) {
+        alert("Poziție invalidă pentru inserarea liniei!");
+        return;
+    }
+
+    // Inserăm un rând nou la poziția specificată
+    const randNou = tabel.insertRow(pozitie);
+    
+    // Numărăm câte celule are primul rând pentru a ști câte celule generăm
+    const numarColoane = tabel.rows[0].cells.length;
+
+    // Inserăm celulele și aplicăm culoarea pe FIECARE celulă în parte
+    for (let i = 0; i < numarColoane; i++) {
+        const celula = randNou.insertCell(i);
+        celula.style.backgroundColor = culoare;
+        // Text gol pentru a servi doar ca delimitator vizual
+        celula.innerHTML = "&nbsp;"; 
+    }
+}
+
+// Funcție pentru inserarea unei coloane în tabel
+function insereazaColoana() {
+    const tabel = document.getElementById("tabel-pi");
+    const pozitie = parseInt(document.getElementById("pozitie").value);
+    const culoare = document.getElementById("culoare-tabel").value;
+    const numarLinii = tabel.rows.length;
+
+    if (numarLinii === 0) return;
+    
+    const numarColoane = tabel.rows[0].cells.length;
+
+    // Validăm poziția introdusă
+    if (isNaN(pozitie) || pozitie < 0 || pozitie > numarColoane) {
+        alert("Poziție invalidă pentru inserarea coloanei!");
+        return;
+    }
+
+    // Iterăm prin absolut toate rândurile pentru a insera o celulă nouă la indexul dorit
+    for (let i = 0; i < numarLinii; i++) {
+        const rândCurent = tabel.rows[i];
+        
+        // Inserăm o celulă nouă
+        const celula = rândCurent.insertCell(pozitie);
+        
+        // Aplicăm culoarea și o lăsăm ca delimitator
+        celula.style.backgroundColor = culoare;
+        celula.innerHTML = "&nbsp;";
+    }
+}

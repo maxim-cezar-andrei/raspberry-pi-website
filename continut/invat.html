@@ -58,8 +58,51 @@
             </section>
 
             <section id="sectiunea3">
-                <h2>Secțiunea 3 - Tabel Dinamic (În curând)</h2>
-                <p>Aici vom implementa modificarea dinamică a unui tabel.</p>
+                <h2>Secțiunea 3 - Tabel Dinamic</h2>
+                <p>Introduceți poziția (indexul) și alegeți o culoare pentru a insera o linie sau o coloană nouă pentru delimitare.</p>
+                
+                <div class="controale-tabel" style="margin-bottom: 20px;">
+                    <label for="pozitie"><strong>Poziție (index, de la 0):</strong></label>
+                    <input type="number" id="pozitie" min="0" value="0" style="width: 80px; display: inline-block; margin-right: 15px;">
+
+                    <label for="culoare-tabel"><strong>Culoare fundal:</strong></label>
+                    <input type="color" id="culoare-tabel" value="#ffcc00" style="margin-right: 15px;">
+
+                    <button type="button" onclick="insereazaLinie()" style="width: auto; margin-right: 10px;">Inserează Linie</button>
+                    <button type="button" onclick="insereazaColoana()" style="width: auto;">Inserează Coloană</button>
+                </div>
+
+                <table id="tabel-pi">
+                    <thead>
+                        <tr>
+                            <th>Model Raspberry Pi</th>
+                            <th>An Lansare</th>
+                            <th>Memorie RAM (Max)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Raspberry Pi 1 Model B</td>
+                            <td>2012</td>
+                            <td>512 MB</td>
+                        </tr>
+                        <tr>
+                            <td>Raspberry Pi 3 Model B</td>
+                            <td>2016</td>
+                            <td>1 GB</td>
+                        </tr>
+                        <tr>
+                            <td>Raspberry Pi 4 Model B</td>
+                            <td>2019</td>
+                            <td>8 GB</td>
+                        </tr>
+                        <tr>
+                            <td>Raspberry Pi 5</td>
+                            <td>2023</td>
+                            <td>8 GB</td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
             
         </div>
