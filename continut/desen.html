@@ -1,62 +1,33 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <title>Desen - Proiect Raspberry Pi</title>
-    <link rel="stylesheet" href="css/stil.css">
-</head>
-<body>
-    <header>
-        <h1>Concept Grafic: Placa de bază</h1>
-        <nav>
-                <a href="index.html">Acasă</a>
-                <a href="inregistreaza.html">Înregistrează</a>
-                <a href="video.html">Video</a>
-                <a href="despre.html">Despre</a>
-                <a href="desen.html">Desen</a>
-                <a href="invat.html">Învăț</a>
-        </nav>
-    </header>
+<section>
+    <h2>Desen SVG - Elementele componente</h2>
+    <p>Mai jos este o reprezentare vectorială (SVG) a unui minicalculator, construită din figuri geometrice, folosind un gradient pentru placă și o animație (un LED roșu care clipește).</p>
+    
+    <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="gradientPlaca" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2E8B57" stop-opacity="1" />
+                <stop offset="100%" stop-color="#006400" stop-opacity="1" />
+            </linearGradient>
+        </defs>
 
-    <main>
-        <section>
-            <h2>Desen SVG - Elementele componente</h2>
-            <p>Mai jos este o reprezentare vectorială (SVG) a unui minicalculator, construită din figuri geometrice, folosind un gradient pentru placă și o animație (un LED roșu care clipește).</p>
-            
-            <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="gradientPlaca" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#2E8B57" stop-opacity="1" />
-                        <stop offset="100%" stop-color="#006400" stop-opacity="1" />
-                    </linearGradient>
-                </defs>
+        <rect x="50" y="50" width="400" height="250" rx="15" ry="15" fill="url(#gradientPlaca)" stroke="#111" stroke-width="3" />
 
-                <rect x="50" y="50" width="400" height="250" rx="15" ry="15" fill="url(#gradientPlaca)" stroke="#111" stroke-width="3" />
+        <circle cx="70" cy="70" r="8" fill="#FFFFFF" />
+        <circle cx="430" cy="70" r="8" fill="#FFFFFF" />
+        <circle cx="70" cy="280" r="8" fill="#FFFFFF" />
+        <circle cx="430" cy="280" r="8" fill="#FFFFFF" />
 
-                <circle cx="70" cy="70" r="8" fill="#FFFFFF" />
-                <circle cx="430" cy="70" r="8" fill="#FFFFFF" />
-                <circle cx="70" cy="280" r="8" fill="#FFFFFF" />
-                <circle cx="430" cy="280" r="8" fill="#FFFFFF" />
+        <polygon points="450,120 480,120 480,230 450,230 440,175" fill="silver" stroke="gray" stroke-width="2" />
 
-                <polygon points="450,120 480,120 480,230 450,230 440,175" fill="silver" stroke="gray" stroke-width="2" />
+        <line x1="80" y1="65" x2="380" y2="65" stroke="gold" stroke-width="12" stroke-dasharray="5, 5" />
 
-                <line x1="80" y1="65" x2="380" y2="65" stroke="gold" stroke-width="12" stroke-dasharray="5, 5" />
+        <rect x="200" y="120" width="80" height="80" fill="#333333" stroke="black" stroke-width="2" />
+        <text x="220" y="165" fill="white" font-family="Arial" font-size="16" font-weight="bold">CPU</text>
 
-                <rect x="200" y="120" width="80" height="80" fill="#333333" stroke="black" stroke-width="2" />
-                <text x="220" y="165" fill="white" font-family="Arial" font-size="16" font-weight="bold">CPU</text>
+        <ellipse cx="400" cy="250" rx="8" ry="12" fill="red">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite" />
+        </ellipse>
 
-                <ellipse cx="400" cy="250" rx="8" ry="12" fill="red">
-                    <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite" />
-                </ellipse>
-
-                <text x="130" y="340" fill="black" font-family="Arial" font-size="22" font-weight="bold">Raspberry Pi - Concept SVG</text>
-            </svg>
-        </section>
-    </main>
-
-    <footer>
-        <hr>
-        <p>&copy; 2026. Proiect Programare Web - Raspberry Pi</p>
-    </footer>
-</body>
-</html>
+        <text x="130" y="340" fill="black" font-family="Arial" font-size="22" font-weight="bold">Raspberry Pi - Concept SVG</text>
+    </svg>
+</section>

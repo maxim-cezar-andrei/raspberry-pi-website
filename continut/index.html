@@ -2,34 +2,59 @@
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
-    <title>Acasă - Proiect Raspberry Pi</title>
+    <title>Proiect Raspberry Pi - SPA</title>
     <link rel="stylesheet" href="css/stil.css">
+    
+    <script>
+        function schimbaContinut(resursa, jsFisier, jsFunctie) {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    // Injectăm conținutul HTML primit de la server
+                    document.getElementById("continut").innerHTML = this.responseText;
+                    
+                    // Logica pentru încărcarea dinamică a scripturilor JS (necesară pentru Tema 2)
+                    if (jsFisier) {
+                        var elementScript = document.createElement('script');
+                        elementScript.onload = function () {
+                            console.log("hello");
+                            if (jsFunctie) {
+                                window[jsFunctie]();
+                            }
+                        };
+                        elementScript.src = jsFisier;
+                        document.head.appendChild(elementScript);
+                    } else {
+                        if (jsFunctie) {
+                            window[jsFunctie]();
+                        }
+                    }
+                }
+            };
+            // Cerem de la server fișierul corespunzător (.html)
+            xhttp.open("GET", resursa + ".html", true);
+            xhttp.send();
+        }
+    </script>
 </head>
-<body>
+
+<body onload="schimbaContinut('acasa')">
     <header>
         <h1>Proiect Programare Web: Raspberry Pi</h1>
         <nav>
-                <a href="index.html">Acasă</a>
-                <a href="inregistreaza.html">Înregistrează</a>
-                <a href="video.html">Video</a>
-                <a href="despre.html">Despre</a>
-                <a href="desen.html">Desen</a>
-                <a href="invat.html">Învăț</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('acasa')">Acasă</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('inregistreaza')">Înregistrează</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('video')">Video</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('despre')">Despre</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('desen')">Desen</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('invat', 'js/script.js', 'incarcaJS')">Învăț</a>
+            
+            <a style="cursor: pointer;" onclick="schimbaContinut('persoane', 'js/persoane.js', 'incarcaPersoane')">Persoane</a>
+            <a style="cursor: pointer;" onclick="schimbaContinut('verifica')">Verifică</a>
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Bine ați venit!</h2>
-            <p>Acest site este dedicat pasionaților de tehnologie și în special celor interesați de minicalculatoarele Raspberry Pi. Mai jos puteți vedea o scurtă descriere a secțiunilor noastre:</p>
-            <ul>
-                <li><strong>Acasă:</strong> Pagina curentă, care oferă o privire de ansamblu asupra site-ului.</li>
-                <li><strong>Înregistrează:</strong> Secțiunea unde îți poți crea un profil personal pentru a face parte din comunitatea noastră.</li>
-                <li><strong>Video:</strong> O colecție de tutoriale și prezentări video de pe YouTube despre proiecte realizabile cu Raspberry Pi.</li>
-                <li><strong>Despre:</strong> Informații detaliate despre Raspberry Pi, specificații tehnice, opțiuni de achiziție și sisteme de operare.</li>
-            </ul>
-        </section>
-    </main>
+    <main id="continut"></main>
 
     <footer>
         <hr>

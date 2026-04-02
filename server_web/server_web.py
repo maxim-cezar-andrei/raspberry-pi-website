@@ -36,6 +36,10 @@ def trateaza_client(clientsocket):
             extensie = os.path.splitext(cale_fisier)[1].lower()
             if extensie == '.html':
                 tip_continut = 'text/html'
+            elif extensie == '.json':
+                tip_continut = 'application/json'
+            elif extensie == '.xml':
+                tip_continut = 'application/xml'
             elif extensie == '.css':
                 tip_continut = 'text/css'
             elif extensie == '.js':

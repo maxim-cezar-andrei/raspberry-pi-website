@@ -1,103 +1,73 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <title>Despre - Raspberry Pi</title>
-    <link rel="stylesheet" href="css/stil.css">
-</head>
-<body>
-    <header>
-        <h1>Raspberry Pi: Mini-calculatorul cu posibilități infinite</h1>
-        <h2>Un calculator de dimensiunea unui card bancar, creat pentru a învăța programare și a construi proiecte electronice.</h2>
-        <nav>
-                <a href="index.html">Acasă</a>
-                <a href="inregistreaza.html">Înregistrează</a>
-                <a href="video.html">Video</a>
-                <a href="despre.html">Despre</a>
-                <a href="desen.html">Desen</a>
-                <a href="invat.html">Învăț</a>
-        </nav>
-    </header>
+<section>
+    <p>Pentru achiziționarea unei plăci de acest fel accesați linkul: <a href="https://www.emag.ro/placa-de-baza-raspberry-pi-5-2gb-ram-p480152/pd/DBW1R1YBM/">https://www.emag.ro/placa-de-baza-raspberry-pi-5</a></p>
+    
+    <img src="imagini/Raspberry_Pi_5.jpg" alt="Raspberry Pi 5" width="500">
+    
+    <h3>Specificații tehnice Raspberry Pi 5</h3>
+    <table>
+        <tr>
+            <th>Componentă</th>
+            <th>Detalii</th>
+        </tr>
+        <tr>
+            <td>Procesor (CPU)</td>
+            <td>Broadcom BCM2712, Quad-core la 2.4GHz</td>
+        </tr>
+        <tr>
+            <td>Memorie RAM</td>
+            <td>Opțiuni de 4GB sau 8GB</td>
+        </tr>
+        <tr>
+            <td>Stocare</td>
+            <td>Slot pentru card MicroSD</td>
+        </tr>
+        <tr>
+            <td>Conectivitate</td>
+            <td>Wi-Fi, Bluetooth 5.0, Gigabit Ethernet</td>
+        </tr>
+    </table>
+</section>
 
-    <main>
-        <section>
-            <p>Pentru achiziționarea unei plăci de acest fel accesați linkul: <a href="https://www.emag.ro/placa-de-baza-raspberry-pi-5-2gb-ram-p480152/pd/DBW1R1YBM/">https://www.emag.ro/placa-de-baza-raspberry-pi-5</a></p>
-            
-            <img src="imagini/Raspberry_Pi_5.jpg" alt="Raspberry Pi 5" width="500">
-            
-            <h3>Specificații tehnice Raspberry Pi 5</h3>
-            <table>
-                <tr>
-                    <th>Componentă</th>
-                    <th>Detalii</th>
-                </tr>
-                <tr>
-                    <td>Procesor (CPU)</td>
-                    <td>Broadcom BCM2712, Quad-core la 2.4GHz</td>
-                </tr>
-                <tr>
-                    <td>Memorie RAM</td>
-                    <td>Opțiuni de 4GB sau 8GB</td>
-                </tr>
-                <tr>
-                    <td>Stocare</td>
-                    <td>Slot pentru card MicroSD</td>
-                </tr>
-                <tr>
-                    <td>Conectivitate</td>
-                    <td>Wi-Fi, Bluetooth 5.0, Gigabit Ethernet</td>
-                </tr>
-            </table>
-        </section>
+<section>
+    <p>Formular pentru pasionații de Raspberry Pi:</p>
 
-        <section>
-            <p>Formular pentru pasionații de Raspberry Pi:</p>
+    <form action="#">
+        <label for="nume">Nume: </label>
+        <input type="text" id="nume" name="nume" value="nume"><br><br>
 
-            <form action="#">
-                <label for="nume">Nume: </label>
-                <input type="text" id="nume" name="nume" value="nume"><br><br>
+        <label for="prenume">Prenume: </label>
+        <input type="text" id="prenume" name="prenume" value="prenume"><br><br>
 
-                <label for="prenume">Prenume: </label>
-                <input type="text" id="prenume" name="prenume" value="prenume"><br><br>
+        <label for="parola">Parolă: </label>
+        <input type="password" id="parola" name="parola" value="123"><br><br>
 
-                <label for="parola">Parolă: </label>
-                <input type="password" id="parola" name="parola" value="123"><br><br>
+        <label for="model">Modelul preferat: </label>
+        <select id="model" name="model">
+            <option value="pi5">Raspberry Pi 5</option>
+            <option value="pi4">Raspberry Pi 4</option>
+            <option value="pico">Raspberry Pi Pico</option>
+        </select><br><br>
 
-                <label for="model">Modelul preferat: </label>
-                <select id="model" name="model">
-                    <option value="pi5">Raspberry Pi 5</option>
-                    <option value="pi4">Raspberry Pi 4</option>
-                    <option value="pico">Raspberry Pi Pico</option>
-                </select><br><br>
+        <label for="descriere">La ce vrei să folosești placa?</label><br>
+        <textarea id="descriere" name="descriere" rows="4" cols="30"></textarea><br><br>
 
-                <label for="descriere">La ce vrei să folosești placa?</label><br>
-                <textarea id="descriere" name="descriere" rows="4" cols="30"></textarea><br><br>
+        <input type="checkbox" id="conditii" name="conditii">
+        <label for="conditii">Sunt de acord cu condițiile</label><br><br>
 
-                <input type="checkbox" id="conditii" name="conditii">
-                <label for="conditii">Sunt de acord cu condițiile</label><br><br>
+        <button type="button">Înregistrează</button>
+    </form>
+</section>
 
-                <button type="button">Înregistrează</button>
-            </form>
-        </section>
+<section>
+    <p>Câteva dintre cele mai populare sisteme de operare pentru Raspberry Pi sunt:</p>
+    <ol type="i">
+        <li>Raspberry Pi OS - sistemul oficial și cel mai recomandat</li>
+        <li>Ubuntu - excelent pentru programare și servere</li>
+        <li>RetroPie - transformă placa într-o consolă de jocuri vechi</li>
+        <li>LibreELEC - perfect pentru a face un Media Center (Kodi)</li>
+        <li>Windows IoT Core - pentru proiecte tip "Internet of Things"</li>
+    </ol>
 
-        <section>
-            <p>Câteva dintre cele mai populare sisteme de operare pentru Raspberry Pi sunt:</p>
-            <ol type="i">
-                <li>Raspberry Pi OS - sistemul oficial și cel mai recomandat</li>
-                <li>Ubuntu - excelent pentru programare și servere</li>
-                <li>RetroPie - transformă placa într-o consolă de jocuri vechi</li>
-                <li>LibreELEC - perfect pentru a face un Media Center (Kodi)</li>
-                <li>Windows IoT Core - pentru proiecte tip "Internet of Things"</li>
-            </ol>
-
-            <br>
-            <iframe src="https://ro.wikipedia.org/wiki/Raspberry_Pi" width="100%" height="300" title="Wikipedia Raspberry Pi"></iframe>
-        </section>
-    </main>
-
-    <footer>
-        <hr>
-        <p>&copy; 2026. Proiect Programare Web - Raspberry Pi</p>
-    </footer>
-</body>
-</html>
+    <br>
+    <iframe src="https://ro.wikipedia.org/wiki/Raspberry_Pi" width="100%" height="300" title="Wikipedia Raspberry Pi"></iframe>
+</section>

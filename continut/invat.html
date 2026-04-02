@@ -1,116 +1,86 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-    <meta charset="UTF-8">
-    <title>Învăț - Proiect Raspberry Pi</title>
-    <link rel="stylesheet" href="css/stil.css">
-    <script src="js/script.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>Secțiunea de Învățare</h1>
-        <h2>Aici experimentăm cu JavaScript și elemente interactive.</h2>
-        <nav>
-            <a href="index.html">Acasă</a>
-            <a href="inregistreaza.html">Înregistrează</a>
-            <a href="video.html">Video</a>
-            <a href="despre.html">Despre</a>
-            <a href="desen.html">Desen</a>
-            <a href="invat.html">Învăț</a>
-        </nav>
-    </header>
+<div class="layout-invat">
+    <aside class="meniu-lateral">
+        <h3>Meniu Secțiuni</h3>
+        <ul>
+            <li><a href="#sectiunea1">1. Informații Sistem</a></li>
+            <li><a href="#sectiunea2">2. Desen Canvas</a></li>
+            <li><a href="#sectiunea3">3. Tabel Dinamic</a></li>
+        </ul>
+    </aside>
 
-    <main class="layout-invat">
+    <div class="continut-invat">
         
-        <aside class="meniu-lateral">
-            <h3>Meniu Secțiuni</h3>
-            <ul>
-                <li><a href="#sectiunea1">1. Informații Sistem</a></li>
-                <li><a href="#sectiunea2">2. Desen Canvas</a></li>
-                <li><a href="#sectiunea3">3. Tabel Dinamic</a></li>
-            </ul>
-        </aside>
+        <section id="sectiunea1">
+            <h2>Sectiunea 1 - Informații despre mediul tău de navigare</h2>
+            <p><strong>Data și timpul curent:</strong> <span id="data-ora">Se încarcă...</span></p>
+            <p><strong>Adresa URL:</strong> <span id="adresa-url">Se încarcă...</span></p>
+            <p><strong>Locația curentă:</strong> <span id="locatia">Se localizează...</span></p>
+            <p><strong>Browser și versiune:</strong> <span id="browser-info">Se încarcă...</span></p>
+            <p><strong>Sistem de operare:</strong> <span id="os-info">Se încarcă...</span></p>
+        </section>
 
-        <div class="continut-invat">
+        <section id="sectiunea2">
+            <h2>Secțiunea 2 - Desen Canvas</h2>
+            <p>Selectează culorile de mai jos. Pentru a desena un dreptunghi, dă <strong>click o dată</strong> pentru a stabili primul colț, apoi mai dă <strong>click a doua oară</strong> în altă parte pentru a stabili colțul opus.</p>
+
+            <div class="controale-desen">
+                <label for="culoare-contur"><strong>Culoare contur:</strong></label>
+                <input type="color" id="culoare-contur" value="#000000">
+
+                <label for="culoare-umplere" class="spatiu-stanga"><strong>Culoare umplere:</strong></label>
+                <input type="color" id="culoare-umplere" value="#c51a4a">
+            </div>
+
+            <canvas id="zona-desen" class="canvas-grafic" width="600" height="400"></canvas>
+        </section>
+
+        <section id="sectiunea3">
+            <h2>Secțiunea 3 - Tabel Dinamic</h2>
+            <p>Introduceți poziția (indexul) și alegeți o culoare pentru a insera o linie sau o coloană nouă pentru delimitare.</p>
             
-            <section id="sectiunea1">
-                <h2>Informații despre mediul tău de navigare</h2>
-                <p><strong>Data și timpul curent:</strong> <span id="data-ora">Se încarcă...</span></p>
-                <p><strong>Adresa URL:</strong> <span id="adresa-url">Se încarcă...</span></p>
-                <p><strong>Locația curentă:</strong> <span id="locatia">Se localizează...</span></p>
-                <p><strong>Browser și versiune:</strong> <span id="browser-info">Se încarcă...</span></p>
-                <p><strong>Sistem de operare:</strong> <span id="os-info">Se încarcă...</span></p>
-            </section>
+            <div class="controale-tabel" style="margin-bottom: 20px;">
+                <label for="pozitie"><strong>Poziție (index, de la 0):</strong></label>
+                <input type="number" id="pozitie" min="0" value="0" style="width: 80px; display: inline-block; margin-right: 15px;">
 
-            <section id="sectiunea2">
-                <h2>Secțiunea 2 - Desen Canvas</h2>
-                <p>Selectează culorile de mai jos. Pentru a desena un dreptunghi, dă <strong>click o dată</strong> pentru a stabili primul colț, apoi mai dă <strong>click a doua oară</strong> în altă parte pentru a stabili colțul opus.</p>
-    
-                <div class="controale-desen">
-                    <label for="culoare-contur"><strong>Culoare contur:</strong></label>
-                    <input type="color" id="culoare-contur" value="#000000">
+                <label for="culoare-tabel"><strong>Culoare fundal:</strong></label>
+                <input type="color" id="culoare-tabel" value="#ffcc00" style="margin-right: 15px;">
+
+                <button type="button" onclick="insereazaLinie()" style="width: auto; margin-right: 10px;">Inserează Linie</button>
+                <button type="button" onclick="insereazaColoana()" style="width: auto;">Inserează Coloană</button>
+            </div>
+
+            <table id="tabel-pi">
+                <thead>
+                    <tr>
+                        <th>Model Raspberry Pi</th>
+                        <th>An Lansare</th>
+                        <th>Memorie RAM (Max)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Raspberry Pi 1 Model B</td>
+                        <td>2012</td>
+                        <td>512 MB</td>
+                    </tr>
+                    <tr>
+                        <td>Raspberry Pi 3 Model B</td>
+                        <td>2016</td>
+                        <td>1 GB</td>
+                    </tr>
+                    <tr>
+                        <td>Raspberry Pi 4 Model B</td>
+                        <td>2019</td>
+                        <td>8 GB</td>
+                    </tr>
+                    <tr>
+                        <td>Raspberry Pi 5</td>
+                        <td>2023</td>
+                        <td>8 GB</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
         
-                    <label for="culoare-umplere" class="spatiu-stanga"><strong>Culoare umplere:</strong></label>
-                    <input type="color" id="culoare-umplere" value="#c51a4a">
-                </div>
-
-                <canvas id="zona-desen" class="canvas-grafic" width="600" height="400"></canvas>
-            </section>
-
-            <section id="sectiunea3">
-                <h2>Secțiunea 3 - Tabel Dinamic</h2>
-                <p>Introduceți poziția (indexul) și alegeți o culoare pentru a insera o linie sau o coloană nouă pentru delimitare.</p>
-                
-                <div class="controale-tabel" style="margin-bottom: 20px;">
-                    <label for="pozitie"><strong>Poziție (index, de la 0):</strong></label>
-                    <input type="number" id="pozitie" min="0" value="0" style="width: 80px; display: inline-block; margin-right: 15px;">
-
-                    <label for="culoare-tabel"><strong>Culoare fundal:</strong></label>
-                    <input type="color" id="culoare-tabel" value="#ffcc00" style="margin-right: 15px;">
-
-                    <button type="button" onclick="insereazaLinie()" style="width: auto; margin-right: 10px;">Inserează Linie</button>
-                    <button type="button" onclick="insereazaColoana()" style="width: auto;">Inserează Coloană</button>
-                </div>
-
-                <table id="tabel-pi">
-                    <thead>
-                        <tr>
-                            <th>Model Raspberry Pi</th>
-                            <th>An Lansare</th>
-                            <th>Memorie RAM (Max)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Raspberry Pi 1 Model B</td>
-                            <td>2012</td>
-                            <td>512 MB</td>
-                        </tr>
-                        <tr>
-                            <td>Raspberry Pi 3 Model B</td>
-                            <td>2016</td>
-                            <td>1 GB</td>
-                        </tr>
-                        <tr>
-                            <td>Raspberry Pi 4 Model B</td>
-                            <td>2019</td>
-                            <td>8 GB</td>
-                        </tr>
-                        <tr>
-                            <td>Raspberry Pi 5</td>
-                            <td>2023</td>
-                            <td>8 GB</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-            
-        </div>
-    </main>
-
-    <footer>
-        <hr>
-        <p>&copy; 2026. Proiect Programare Web - Raspberry Pi</p>
-    </footer>
-</body>
-</html>
+    </div>
+</div>
