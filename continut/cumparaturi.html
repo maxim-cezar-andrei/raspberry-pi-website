@@ -1,0 +1,26 @@
+<section>
+    <h2>Lista de Cumpărături</h2>
+    <p>Adăugați produsele de care aveți nevoie pentru proiectul Raspberry Pi.</p>
+    
+    <form id="form-cumparaturi">
+        <label for="nume-produs">Nume Produs:</label>
+        <input type="text" id="nume-produs" required>
+        
+        <label for="cantitate-produs">Cantitate:</label>
+        <input type="number" id="cantitate-produs" min="1" required>
+        
+        <button type="button" onclick="adaugaProdus()">Adaugă</button>
+    </form>
+
+    <table id="tabel-cumparaturi">
+        <thead>
+            <tr>
+                <th>Nr.</th>
+                <th>Nume Produs</th>
+                <th>Cantitate</th>
+            </tr>
+        </thead>
+        <tbody id="corp-tabel-cumparaturi">
+            </tbody>
+    </table>
+</section>

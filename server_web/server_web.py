@@ -43,7 +43,7 @@ def trateaza_client(clientsocket):
             elif extensie == '.css':
                 tip_continut = 'text/css'
             elif extensie == '.js':
-                tip_continut = 'application/js'
+                tip_continut = 'application/javascript'
             elif extensie == '.png':
                 tip_continut = 'text/png'
             elif extensie in ['.jpg', '.jpeg']:
