@@ -1,0 +1,10 @@
+[
+    {
+        "utilizator": "test",
+        "parola": "test"
+    },
+    {
+        "utilizator": "admin",
+        "parola": "1234"
+    }
+]
