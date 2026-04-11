@@ -166,7 +166,7 @@ label {
     color: #555;
 }
 
-input[type="text"], input[type="password"], input[type="email"], 
+input[type="text"], input[type="number"], input[type="password"], input[type="email"], 
 input[type="tel"], input[type="date"], input[type="time"], 
 input[type="url"], select, textarea {
     width: 100%;
@@ -354,3 +354,30 @@ button:disabled {
     cursor: crosshair;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
+
+.buton-cantitate {
+    display: inline-block !important; 
+    width: auto !important;           
+    min-width: 30px;                  
+    padding: 2px 8px !important;      
+    margin: 0 !important;             
+    font-size: 1.1em;                 
+}
+
+.buton-sterge {
+    display: inline-block !important; 
+    width: auto !important;           
+    min-width: 30px;                  
+    padding: 2px 8px !important;      
+    margin: 0 !important;                              
+}
+
+.celula-cantitate {
+    white-space: nowrap;
+}
+
+.text-cantitate {
+    margin: 0 10px;
+    font-weight: bold;
+}
+

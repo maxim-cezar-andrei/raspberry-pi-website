@@ -66,7 +66,7 @@ const salveazaInStorage = (produs) => {
 // 3. Funcția apelată la apăsarea butonului "Adaugă"
 function adaugaProdus() {
     // Folosim .trim() ca să ștergem spațiile goale introduse din greșeală
-    const nume = document.getElementById("nume-produs").value.trim();
+    const nume = document.getElementById("nume-produs").value.trim().toUpperCase();
     const cantitateInput = document.getElementById("cantitate-produs").value.trim();
 
     if (nume === "" || cantitateInput === "") {
@@ -90,6 +90,41 @@ function adaugaProdus() {
     }
 }
 
+// Funcție nouă pentru ștergerea unui produs
+function stergeProdus(index) {
+    // 1. Preluăm lista curentă din memorie
+    let lista = JSON.parse(localStorage.getItem('listaCumparaturi')) || [];
+    
+    // 2. Tăiem (ștergem) 1 singur element de la poziția indicată de 'index'
+    lista.splice(index, 1);
+    
+    // 3. Salvăm lista actualizată înapoi în browser
+    localStorage.setItem('listaCumparaturi', JSON.stringify(lista));
+    
+    // 4. Desenăm din nou tabelul ca să dispară rândul de pe ecran
+    afiseazaCumparaturi();
+}
+
+// Funcție pentru a crește sau scădea cantitatea din butoanele din tabel
+function modificaCantitate(index, valoare) {
+    let lista = JSON.parse(localStorage.getItem('listaCumparaturi')) || [];
+    
+    // Adunăm valoarea (-1 sau 1) la cantitatea curentă
+    lista[index].cantitate += valoare;
+    
+    // Protecție: Dacă utilizatorul scade sub 1, avem două opțiuni.
+    // Aici am ales să nu-l lăsăm să scadă sub 1 (pentru ștergere completă are butonul roșu).
+    if (lista[index].cantitate < 1) {
+        //lista[index].cantitate = 1; 
+        stergeProdus(index); return;
+        // (Opțional, dacă voiai să se șteargă când ajunge la 0, scriai aici: stergeProdus(index); return; )
+    }
+    
+    // Salvăm lista actualizată și redesenăm tabelul
+    localStorage.setItem('listaCumparaturi', JSON.stringify(lista));
+    afiseazaCumparaturi();
+}
+
 // 4. Funcția pentru desenarea tabelului
 const afiseazaCumparaturi = () => {
     const tabel = document.getElementById("corp-tabel-cumparaturi");
@@ -104,7 +139,14 @@ const afiseazaCumparaturi = () => {
             <tr>
                 <td>${index + 1}.</td>
                 <td>${produs.nume}</td>
-                <td>${produs.cantitate}</td>
+                <td class="celula-cantitate">
+                    <button type="button" class="buton-cantitate" onclick="modificaCantitate(${index}, -1)">-</button>
+                    <span class="text-cantitate">${produs.cantitate}</span>
+                    <button type="button" class="buton-cantitate" onclick="modificaCantitate(${index}, 1)">+</button>
+                </td>
+                <td>
+                    <button type="button" class="buton-sterge" onclick="stergeProdus(${index})">✖</button>
+                </td>
             </tr>
         `;
     });
