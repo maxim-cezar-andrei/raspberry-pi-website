@@ -44,5 +44,10 @@ Formular de autentificare pentru verificarea contului de membru.
 Lista de cumparaturi pentru proiecte Raspberry Pi,
 cu salvare in LocalStorage sau indexedDB, cu optiune de eliminare produse.
 
-## Live Demo
-https://maxim-cezar-andrei.github.io/raspberry-pi-website
+## Rulare locala
+Site-ul necesita un server local pentru functionarea corecta
+a tuturor functionalitaților (ex: incarcare XML).
+
+Poate fi rulat cu orice server local, de exemplu:
+- Live Server (extensie VS Code)
+- Python: `python -m http.server 5678`
